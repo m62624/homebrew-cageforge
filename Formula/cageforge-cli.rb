@@ -1,52 +1,28 @@
 class CageforgeCli < Formula
   desc "Command-line tool for running untrusted programs in Cageforge sandboxes"
   homepage "https://github.com/m62624/cageforge"
-  version "0.13.0"
+  version "0.14.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.13.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "131f249f974dcc15bf83f9336a04bb245baaf7e8a2055c508d00fc32758a2cb6"
+      url "https://github.com/m62624/cageforge/releases/download/v0.14.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "8d2adc3fc19ba27e191c725796d2e8b5a4c60e68acfd03128ac2cfc888f612c5"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.13.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "2bca683a5963f76e6bb4aadba18e926595601b69af8532b74dde3313cd282b58"
+      url "https://github.com/m62624/cageforge/releases/download/v0.14.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "dbfcb801e85d13c73ea6d78f98ad10350711185ec16392482e19c7a7625a3f5f"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.13.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "47446732de6db21376dac9fa026fac9280805a587c3fc6355ab9ba171f23eac9"
+      url "https://github.com/m62624/cageforge/releases/download/v0.14.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "bb224da9ea4a7682021e58cc0f8c05f1aea74a5c60cc526b7ccea420df6f9ee1"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.13.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "0b123347419cd52b05c3c53bd0b5fba7459b548ac5fa6fcad4f63f3777fc7f46"
+      url "https://github.com/m62624/cageforge/releases/download/v0.14.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "a0ebfa5763ce6515122e341c78f2d8d0be0b0d90457e324444c3d258265095a9"
     end
   end
   license "Apache-2.0"
-
-  BINARY_ALIASES = {
-    "aarch64-apple-darwin":      {},
-    "aarch64-pc-windows-gnu":    {},
-    "aarch64-unknown-linux-gnu": {},
-    "x86_64-apple-darwin":       {},
-    "x86_64-pc-windows-gnu":     {},
-    "x86_64-unknown-linux-gnu":  {},
-  }.freeze
-
-  def target_triple
-    cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
-    os = OS.mac? ? "apple-darwin" : "unknown-linux-gnu"
-
-    "#{cpu}-#{os}"
-  end
-
-  def install_binary_aliases!
-    BINARY_ALIASES[target_triple.to_sym].each do |source, dests|
-      dests.each do |dest|
-        bin.install_symlink bin/source.to_s => dest
-      end
-    end
-  end
 
   def install
     if OS.mac? && Hardware::CPU.arm?
@@ -62,7 +38,6 @@ class CageforgeCli < Formula
       bin.install "cageforge-cli"
     end
 
-    install_binary_aliases!
     man1.mkpath
     (man1/"cageforge-cli.1").write Utils.safe_popen_read(bin/"cageforge-cli", "manual", "--format", "man")
 
@@ -73,5 +48,11 @@ class CageforgeCli < Formula
     # Install any leftover files in pkgshare; these are probably config or
     # sample files.
     pkgshare.install(*leftover_contents) unless leftover_contents.empty?
+  end
+
+  test do
+    output = shell_output("#{bin}/cageforge-cli manual --format man")
+    assert_match "Cageforge #{version}", output
+    assert_equal (man1/"cageforge-cli.1").read, output
   end
 end
