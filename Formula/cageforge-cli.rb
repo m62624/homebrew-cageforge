@@ -1,25 +1,25 @@
 class CageforgeCli < Formula
   desc "Command-line tool for running untrusted programs in Cageforge sandboxes"
   homepage "https://github.com/m62624/cageforge"
-  version "0.12.0"
+  version "0.13.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.12.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "382313f58790bafde2b2ed3fb48bfa85e8ad932cdc3c777a4dc18e0fd91e21a2"
+      url "https://github.com/m62624/cageforge/releases/download/v0.13.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "131f249f974dcc15bf83f9336a04bb245baaf7e8a2055c508d00fc32758a2cb6"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.12.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "7b06af9207fe51dbfaedbb41a246b085ee55b428026c961a1331e7a23e68cc75"
+      url "https://github.com/m62624/cageforge/releases/download/v0.13.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "2bca683a5963f76e6bb4aadba18e926595601b69af8532b74dde3313cd282b58"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.12.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "8b74bea873e712476598cd1043c3f46e0e24a1c6b3547aecbff146103296affe"
+      url "https://github.com/m62624/cageforge/releases/download/v0.13.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "47446732de6db21376dac9fa026fac9280805a587c3fc6355ab9ba171f23eac9"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.12.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "1d95560f589390c09caa4f1c0c3eff118f1eb72b2b0d26d2e7b2c5755742e277"
+      url "https://github.com/m62624/cageforge/releases/download/v0.13.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "0b123347419cd52b05c3c53bd0b5fba7459b548ac5fa6fcad4f63f3777fc7f46"
     end
   end
   license "Apache-2.0"
@@ -63,6 +63,8 @@ class CageforgeCli < Formula
     end
 
     install_binary_aliases!
+    man1.mkpath
+    (man1/"cageforge-cli.1").write Utils.safe_popen_read(bin/"cageforge-cli", "manual", "--format", "man")
 
     # Homebrew will automatically install these, so we don't need to do that
     doc_files = Dir["README.*", "readme.*", "LICENSE", "LICENSE.*", "CHANGELOG.*"]
