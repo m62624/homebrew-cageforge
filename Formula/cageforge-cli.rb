@@ -1,25 +1,25 @@
 class CageforgeCli < Formula
   desc "Command-line tool for running untrusted programs in Cageforge sandboxes"
   homepage "https://github.com/m62624/cageforge"
-  version "0.14.0"
+  version "0.14.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.14.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "8d2adc3fc19ba27e191c725796d2e8b5a4c60e68acfd03128ac2cfc888f612c5"
+      url "https://github.com/m62624/cageforge/releases/download/v0.14.1/cageforge-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "83bb51626971f8130a897b5d1add7af1ade853059029e2ef7a56728361514e95"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.14.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "dbfcb801e85d13c73ea6d78f98ad10350711185ec16392482e19c7a7625a3f5f"
+      url "https://github.com/m62624/cageforge/releases/download/v0.14.1/cageforge-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "468efe1bf43dd607531071c08b498fb9c335a5b9986607caecda83cb368319d1"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.14.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "bb224da9ea4a7682021e58cc0f8c05f1aea74a5c60cc526b7ccea420df6f9ee1"
+      url "https://github.com/m62624/cageforge/releases/download/v0.14.1/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "15a09cfb7c3998da0be087eccfcfde8d1be7454bfc1960dbe683a04a7f98f357"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.14.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "a0ebfa5763ce6515122e341c78f2d8d0be0b0d90457e324444c3d258265095a9"
+      url "https://github.com/m62624/cageforge/releases/download/v0.14.1/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "967a4f14c51ffa9da7590ac68140b94e0284aeda892f7a2b6d0f202a9993090a"
     end
   end
   license "Apache-2.0"
