@@ -1,25 +1,25 @@
 class CageforgeCli < Formula
   desc "Command-line tool for running untrusted programs in Cageforge sandboxes"
-  homepage "https://github.com/m62624/cageforge"
-  version "0.15.1"
+  homepage "https://github.com/m62624/cageforge/tree/main/crates/cageforge-cli"
+  version "0.16.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.15.1/cageforge-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "d6351487b61619ce1bc18351de6677bce589aadc614db51a691343a0b4fe2858"
+      url "https://github.com/m62624/cageforge/releases/download/v0.16.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "9b5caeeaa41b2f130dc5b09f09e661eed3113189b53de6ff688016923776c196"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.15.1/cageforge-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "5b359f7d7d4572c7184f0044eb1288d273fc6f14f42245d135577079dc84dcc7"
+      url "https://github.com/m62624/cageforge/releases/download/v0.16.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "69f2cbab4df485eec6b48f13591d43d6522c0947e244fb121e60778e2f55a702"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.15.1/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "4ca823adbb06327ea6cfa754e6e00c83af51d6b48d5855846babd890b114d7a9"
+      url "https://github.com/m62624/cageforge/releases/download/v0.16.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "e6084d0db6a1b5f2ceaacadcc5968d77f2443f442e51d059cd6f65afdf89848c"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.15.1/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "dc90e1dab5e4967eb2d31a29be7c182d78e71cd0146ebb5000569b8f5b28de60"
+      url "https://github.com/m62624/cageforge/releases/download/v0.16.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "ff891f92b1f5a970a4b79f372cf9e988357e5abcefe85e25817a1fa635f8cc45"
     end
   end
   license "Apache-2.0"
