@@ -1,25 +1,25 @@
 class CageforgeCli < Formula
   desc "Command-line tool for running untrusted programs in Cageforge sandboxes"
   homepage "https://github.com/m62624/cageforge/tree/main/crates/cageforge-cli"
-  version "0.16.0"
+  version "0.17.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.16.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "9b5caeeaa41b2f130dc5b09f09e661eed3113189b53de6ff688016923776c196"
+      url "https://github.com/m62624/cageforge/releases/download/v0.17.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "6affe8637d2b071692d0aa9c02fef7243777ab756bbf02216ead434a7085a7dd"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.16.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "69f2cbab4df485eec6b48f13591d43d6522c0947e244fb121e60778e2f55a702"
+      url "https://github.com/m62624/cageforge/releases/download/v0.17.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "fd83482b624199dce0ec950c6224b877561a0638b15474c92f8d3652167c56c4"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.16.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "e6084d0db6a1b5f2ceaacadcc5968d77f2443f442e51d059cd6f65afdf89848c"
+      url "https://github.com/m62624/cageforge/releases/download/v0.17.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "c7e408253ae56a93ca75e3da28d274e7f111b5595ffc709dba33b5882bed89f3"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.16.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "ff891f92b1f5a970a4b79f372cf9e988357e5abcefe85e25817a1fa635f8cc45"
+      url "https://github.com/m62624/cageforge/releases/download/v0.17.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "32ce0b14df50dbb4253d9262bbf94255b9a301fe1107aff41edbcf405cbd612a"
     end
   end
   license "Apache-2.0"
@@ -53,6 +53,6 @@ class CageforgeCli < Formula
   test do
     output = shell_output("#{bin}/cageforge-cli manual --format man")
     assert_match "Cageforge #{version}", output
-    assert_equal (man1/"cageforge-cli.1").read, output
+    assert_equal (man1/"cageforge-cli.1").binread, output.b
   end
 end
