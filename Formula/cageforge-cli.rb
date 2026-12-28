@@ -5,21 +5,21 @@ class CageforgeCli < Formula
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/m62624/cageforge/releases/download/v0.17.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "6affe8637d2b071692d0aa9c02fef7243777ab756bbf02216ead434a7085a7dd"
+      sha256 "cf34af8962cb764c5ece9e956674813cb5d8501212cf29d5477465b807de5a77"
     end
     if Hardware::CPU.intel?
       url "https://github.com/m62624/cageforge/releases/download/v0.17.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "fd83482b624199dce0ec950c6224b877561a0638b15474c92f8d3652167c56c4"
+      sha256 "08622cf2115e1b714d0f67b69ea5c597f8b516efee7e5796143b593545bf57c2"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
       url "https://github.com/m62624/cageforge/releases/download/v0.17.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "c7e408253ae56a93ca75e3da28d274e7f111b5595ffc709dba33b5882bed89f3"
+      sha256 "da5392a1351607716bf3c561c26ff23a7c92c47e0cf67465cd8d22e682624685"
     end
     if Hardware::CPU.intel?
       url "https://github.com/m62624/cageforge/releases/download/v0.17.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "32ce0b14df50dbb4253d9262bbf94255b9a301fe1107aff41edbcf405cbd612a"
+      sha256 "3ab4c3a87b7d939f38cb08897a4c8b6290b7841ac0e74d301f407f0e8c728a34"
     end
   end
   license "Apache-2.0"
