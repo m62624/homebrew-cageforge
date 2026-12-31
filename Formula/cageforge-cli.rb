@@ -1,25 +1,25 @@
 class CageforgeCli < Formula
   desc "Command-line tool for running untrusted programs in Cageforge sandboxes"
   homepage "https://github.com/m62624/cageforge/tree/main/crates/cageforge-cli"
-  version "0.19.0"
+  version "0.20.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.19.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "2763ef683728bf68107d77557e7c787504d55fa4e1812df45185c86a2180449f"
+      url "https://github.com/m62624/cageforge/releases/download/v0.20.0/cageforge-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "2c006afb0ffcf2c79fd33f165245c701692c4df75bcb0ad6ed8b6eafd3180aa2"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.19.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "42954c1d64f8c6f461224fc5a5d79d3fe696094d97c7466727ab1e024849be18"
+      url "https://github.com/m62624/cageforge/releases/download/v0.20.0/cageforge-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "d8c856d43efedc8d4b5ed3cdbd29f079b1c73cab983538e2e230299f377c630f"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/m62624/cageforge/releases/download/v0.19.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "cf6c1a3314b4ef38d77040137cc9638c811ea06c1ba499251e56337253356190"
+      url "https://github.com/m62624/cageforge/releases/download/v0.20.0/cageforge-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "0a4aed5010f57273bcfbaf61dfeeffc640676c1c2f3d5a870c867140e20040c3"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/m62624/cageforge/releases/download/v0.19.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "cf3a7fdfb0df4a2c393ff73b203be947285f84bd3a0e34848ab93ece1473dd70"
+      url "https://github.com/m62624/cageforge/releases/download/v0.20.0/cageforge-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "e0ece09008ed0cce6ffd0c5d711af9a3f96846294d6fc44f410d9cc140962414"
     end
   end
   license "Apache-2.0"
